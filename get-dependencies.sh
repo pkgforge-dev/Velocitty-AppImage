@@ -8,12 +8,8 @@ echo "Installing package dependencies..."
 echo "---------------------------------------------------------------"
 pacman -Syu --noconfirm \
   meson \
-  ninja \
   gettext \
-  glib2-devel \
   git \
-  desktop-file-utils \
-  gsettings-desktop-schemas \
   gtk4 \
   libadwaita \
   vte4 \
