@@ -18,8 +18,7 @@ quick-sharun \
   /usr/share/velocitty \
   /usr/lib/libgtk-4.so* \
   /usr/lib/libadwaita-1.so* \
-  /usr/lib/libvte-2.91-gtk4.so* \
-  /usr/lib/libxapp.so*
+  /usr/lib/libvte-2.91-gtk4.so*
 
 # Turn AppDir into AppImage
 quick-sharun --make-appimage
