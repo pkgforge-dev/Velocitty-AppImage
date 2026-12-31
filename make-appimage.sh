@@ -9,6 +9,7 @@ export UPINFO="gh-releases-zsync|${GITHUB_REPOSITORY%/*}|${GITHUB_REPOSITORY#*/}
 export DESKTOP=/usr/share/applications/org.x.velocitty.desktop
 export ICON=/usr/share/icons/hicolor/scalable/apps/velocitty.svg
 export DEPLOY_PYTHON=1
+export USE_HOST_DRIVERS=1
 export APPNAME=Velocitty
 
 # Deploy dependencies
@@ -24,4 +25,4 @@ quick-sharun \
 quick-sharun --make-appimage
 
 # Test the AppImage
-quick-sharun --simple-test ./dist/*.AppImage
+quick-sharun --test ./dist/*.AppImage
