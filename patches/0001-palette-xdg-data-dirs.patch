@@ -1,0 +1,17 @@
+diff --git a/velocitty/palette.py b/velocitty/palette.py
+index 0b02d8a..08deaad 100644
+--- a/velocitty/palette.py
++++ b/velocitty/palette.py
+@@ -16,8 +16,10 @@ CUSTOM_CLASSES = tuple("custom-" + name for name in CUSTOM_COLORS)
+ 
+ 
+ def palette_dirs():
+-    return [os.path.join(GLib.get_user_data_dir(), "velocitty", "palettes"),
+-            os.path.join(DATA_DIR, "palettes")]
++    dirs = [os.path.join(GLib.get_user_data_dir(), "velocitty", "palettes")]
++    dirs.extend(os.path.join(d, "velocitty", "palettes") for d in GLib.get_system_data_dirs())
++    dirs.append(os.path.join(DATA_DIR, "palettes"))
++    return dirs
+ 
+ 
+ def find_palette_file(name):

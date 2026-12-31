@@ -29,29 +29,30 @@ get-debloated-pkgs --add-common --prefer-nano
 
 echo "Building velocitty from upstream source..."
 echo "---------------------------------------------------------------"
-if [ "${DEVEL_RELEASE-}" = 1 ]; then
-  git clone --depth 1 https://github.com/xapp-project/velocitty.git /tmp/velocitty
-  cd /tmp/velocitty
-  VERSION=$(git describe --tags --always)
-else
-  TAG=$(git ls-remote --tags --refs https://github.com/xapp-project/velocitty.git | sed -E 's/^[0-9a-f]+[[:space:]]+refs\/tags\///' | grep -E '^[0-9]+\.[0-9]+' | sort -V | tail -n 1)
-  if [ -n "$TAG" ]; then
-    git clone --depth 1 --branch "$TAG" https://github.com/xapp-project/velocitty.git /tmp/velocitty
-    cd /tmp/velocitty
-    VERSION="$TAG"
-  else
-    git clone --depth 1 https://github.com/xapp-project/velocitty.git /tmp/velocitty
-    cd /tmp/velocitty
+git clone https://github.com/xapp-project/velocitty.git ./velocitty && (
+  cd ./velocitty
+
+  if [ "${DEVEL_RELEASE-}" = 1 ]; then
     VERSION=$(git describe --tags --always)
+  else
+    git fetch --tags origin
+    TAG=$(git tag --sort=-v:refname | grep -E '^[0-9]+\.[0-9]+' | head -n 1)
+    if [ -n "$TAG" ]; then
+      git checkout "$TAG"
+      VERSION="$TAG"
+    else
+      VERSION=$(git describe --tags --always)
+    fi
   fi
-fi
+  echo "$VERSION" >~/version
 
-echo "$VERSION" >~/version
+  git apply ../patches/0001-palette-xdg-data-dirs.patch
 
-meson setup build \
-  --prefix=/usr \
-  --buildtype=plain
+  meson setup build \
+    --prefix=/usr \
+    --buildtype=plain
 
-ninja -C build
-ninja -C build install
-glib-compile-schemas /usr/share/glib-2.0/schemas
+  ninja -C build
+  ninja -C build install
+  glib-compile-schemas /usr/share/glib-2.0/schemas
+)
